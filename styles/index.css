@@ -1,0 +1,408 @@
+/* styles/index.css */
+/* Week 7 - Day 1: Uses existing .navbar styles */
+/* Week 9 - Day 1: Added pagination styles */
+/* Week 10 - Day 1: Added styling for select dropdown in PostForm */
+/* Week 10 - Day 2: Added styling for PostFilter component */
+/* Week 11 - Day 1: Perfect alignment for PostForm */
+/* Week 11 - Day 2: Added active navigation state + enhanced hover */
+/* Week 12 - Day 1: Added auth form + admin UI styles */
+
+:root {
+    --bg: #ffffff;
+    --text: #213547;
+    --muted: #6b7280;
+    --brand: #646cff;
+    --brand-600: #535bf2;
+    --surface: #f3f4f6;
+    --surface-2: #eef2f7;
+    --border: #e5e7eb;
+    --shadow: 0 1px 2px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.05);
+    --radius: 12px;
+    --space-1: 0.5rem;
+    --space-2: 0.75rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-5: 2rem;
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color-scheme: light dark;
+    color: var(--text);
+    background-color: var(--bg);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+    --bg: #0f172a;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --surface: #111827;
+    --surface-2: #0b1220;
+    --border: #1f2937;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 6px 18px rgba(0,0,0,0.3);
+}
+
+a {
+    color: var(--brand);
+    text-decoration: none;
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+a:hover {
+    color: var(--brand-600);
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 var(--space-2); }
+h2 { margin: 0; }
+h3 { margin: 0 0 var(--space-2); color: var(--text); }
+
+button {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 0.55em 1em;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background-color: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.05s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover {
+    background-color: var(--surface-2);
+    border-color: var(--brand);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.app-container {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+.header {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    padding: var(--space-4);
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.navbar {
+    grid-column: 1 / -1;
+    background-color: #34495e;
+    padding: var(--space-2) var(--space-4);
+    box-shadow: var(--shadow);
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.navbar li a {
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+/* Week 11 - Day 2: Active + enhanced hover state */
+.navbar li a:hover,
+.navbar li a[aria-current="page"],
+.navbar li a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+}
+
+.sidebar {
+    grid-row: 3;
+    grid-column: 1;
+    background-color: var(--surface);
+    padding: var(--space-4);
+    border-right: 1px solid var(--border);
+}
+
+.sidebar h3 {
+    margin-bottom: var(--space-3);
+}
+
+.sidebar ul {
+    margin: 0;
+    padding-left: 1rem;
+    color: var(--muted);
+}
+
+.content {
+    grid-row: 3;
+    grid-column: 2;
+    padding: var(--space-5);
+    max-width: 1100px;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.footer {
+    grid-column: 1 / -1;
+    background-color: #2c3e50;
+    color: white;
+    padding: var(--space-3);
+    text-align: center;
+}
+
+.card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    box-shadow: var(--shadow);
+    margin-bottom: var(--space-4);
+}
+
+.counter,
+.post-form,
+.post-list,
+.post-filter {
+    display: grid;
+    gap: var(--space-2);
+}
+
+/* Week 11 - Day 1: Perfect alignment for PostForm */
+.post-form select,
+.post-form input,
+.post-form button {
+    width: 100%;
+    max-width: 520px;
+    margin-bottom: var(--space-2);
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.post-form select:hover,
+.post-form input:hover,
+.post-form button:hover {
+    background: var(--surface-2);
+    border-color: var(--brand);
+}
+
+.post-form select:focus,
+.post-form input:focus,
+.post-form button:focus {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.post-form button {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.post-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+}
+
+.post-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+}
+
+.post-list>li button {
+    background: transparent;
+    border: 1px solid var(--border);
+    min-height: 44px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius);
+}
+
+/* Week 9 - Day 1: Added pagination styles */
+.pagination {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: center;
+    margin-top: var(--space-3);
+}
+
+.pagination button {
+    min-height: 44px;
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Week 10 - Day 2: Style post-filter component */
+.post-filter {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.post-filter select {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.post-filter select:hover {
+    background: var(--surface-2);
+    border-color: var(--brand);
+}
+
+.post-filter select:focus {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.post-filter button {
+    min-height: 44px;
+}
+
+/* Week 12 - Day 1: NEW – Login form in navbar */
+.login-form {
+    display: flex;
+    gap: var(--space-1);
+    align-items: center;
+}
+
+.login-form input {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+    min-height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.login-form input:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+}
+
+.login-form button {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    min-height: 36px;
+}
+
+/* Week 12 - Day 1: NEW – Admin panel & edit buttons */
+.admin-link,
+.edit-link,
+.delete-btn {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+    min-height: 32px;
+    margin-left: 0.5rem;
+}
+
+.admin-link {
+    background: var(--brand);
+    color: white;
+    border-color: var(--brand);
+}
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+    border-color: #dc2626;
+}
+
+.edit-link {
+    background: #f59e0b;
+    color: white;
+    border-color: #f59e0b;
+}
+
+@media (max-width: 900px) {
+    .app-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto 1fr auto;
+    }
+
+    .sidebar {
+        grid-column: 1;
+        grid-row: 3;
+        padding: var(--space-3);
+    }
+
+    .content {
+        grid-column: 1;
+        grid-row: 4;
+        padding: var(--space-3);
+        overflow-x: hidden;
+    }
+
+    .card {
+        padding: var(--space-2);
+        font-size: 0.9rem;
+    }
+
+    .post-form input,
+    .post-form select,
+    .post-filter select {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Week 12 - Day 1: Mobile login form */
+    .login-form {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .login-form input,
+    .login-form button {
+        width: 100%;
+    }
+}
